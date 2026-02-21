@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Maze Solver Challenge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧩🤖 AI Maze Solver Challenge</h1>
+            <p>Create a maze and watch the AI solve it autonomously!</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="section">
+                    <h3>Maze Editor</h3>
+                    <div class="button-group">
+                        <button id="clearBtn" class="btn">Clear Maze</button>
+                        <button id="randomBtn" class="btn">Random Maze</button>
+                        <button id="loadPresetBtn" class="btn">Load Preset</button>
+                    </div>
+                    <div class="info">
+                        <p><strong>Click</strong> to toggle walls</p>
+                        <p><strong>Drag</strong> to draw walls</p>
+                        <p><strong>Right-click</strong> to set start</p>
+                        <p><strong>Shift+Right-click</strong> to set exit</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>AI Agent</h3>
+                    <label for="algorithmSelect">Algorithm:</label>
+                    <select id="algorithmSelect" class="select">
+                        <option value="bfs">Breadth-First Search (BFS)</option>
+                        <option value="dfs">Depth-First Search (DFS)</option>
+                        <option value="astar">A* (A-Star)</option>
+                        <option value="right-hand">Right-Hand Rule</option>
+                        <option value="sensor-based">Sensor-Based AI</option>
+                        <option value="q-learning">Q-Learning (RL)</option>
+                    </select>
+                    <div class="button-group">
+                        <button id="solveBtn" class="btn btn-primary">Solve Maze</button>
+                        <button id="stepBtn" class="btn">Step Forward</button>
+                        <button id="resetBtn" class="btn">Reset Agent</button>
+                    </div>
+                    <div class="stats">
+                        <p>Steps: <span id="stepCount">0</span></p>
+                        <p>Status: <span id="status">Ready</span></p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Sensor View</h3>
+                    <div id="sensorDisplay" class="sensor-display">
+                        <div class="sensor-grid">
+                            <div class="sensor-cell" id="sensor-up">↑</div>
+                            <div class="sensor-cell" id="sensor-left">←</div>
+                            <div class="sensor-cell" id="sensor-center">🤖</div>
+                            <div class="sensor-cell" id="sensor-right">→</div>
+                            <div class="sensor-cell" id="sensor-down">↓</div>
+                        </div>
+                        <div id="sensorInfo" class="sensor-info">
+                            <p>Distance Up: <span id="dist-up">-</span></p>
+                            <p>Distance Down: <span id="dist-down">-</span></p>
+                            <p>Distance Left: <span id="dist-left">-</span></p>
+                            <p>Distance Right: <span id="dist-right">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="mazeCanvas"></canvas>
+                <div class="canvas-overlay">
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4CAF50;"></div>
+                            <span>Start</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #F44336;"></div>
+                            <span>Exit</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #333;"></div>
+                            <span>Wall</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #2196F3;"></div>
+                            <span>Path</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="maze.js"></script>
+    <script src="ai-agent.js"></script>
+    <script src="algorithms.js"></script>
+    <script src="reinforcement-learning.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

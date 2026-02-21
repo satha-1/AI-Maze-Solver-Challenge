@@ -1,0 +1,287 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.9;
+}
+
+.main-content {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.control-panel {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    min-width: 300px;
+    max-width: 350px;
+}
+
+.section {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+.section h3 {
+    margin-bottom: 15px;
+    color: #667eea;
+    font-size: 1.2em;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    background: #667eea;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.btn:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: #4CAF50;
+}
+
+.btn-primary:hover {
+    background: #45a049;
+}
+
+.select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    margin-bottom: 15px;
+    background: white;
+    cursor: pointer;
+}
+
+.select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.info {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.info p {
+    margin: 5px 0;
+}
+
+.stats {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.stats p {
+    margin: 5px 0;
+    font-weight: 500;
+}
+
+#status {
+    color: #667eea;
+    font-weight: bold;
+}
+
+.canvas-container {
+    flex: 1;
+    min-width: 600px;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+#mazeCanvas {
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    cursor: crosshair;
+    display: block;
+    background: white;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+}
+
+.canvas-overlay {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+}
+
+.legend {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 0.9em;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+}
+
+.sensor-display {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    border: 2px solid #ddd;
+}
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(3, 60px);
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.sensor-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+#sensor-center {
+    background: #667eea;
+    color: white;
+    border-color: #5568d3;
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#sensor-up {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#sensor-down {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+#sensor-left {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#sensor-right {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.sensor-cell.wall {
+    background: #333;
+    color: white;
+}
+
+.sensor-cell.path {
+    background: #4CAF50;
+    color: white;
+}
+
+.sensor-info {
+    font-size: 0.9em;
+}
+
+.sensor-info p {
+    margin: 5px 0;
+    padding: 5px;
+    background: white;
+    border-radius: 3px;
+}
+
+@media (max-width: 1000px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .control-panel {
+        max-width: 100%;
+    }
+    
+    .canvas-container {
+        min-width: 100%;
+    }
+}
